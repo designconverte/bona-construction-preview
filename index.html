@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" data-top>
-  <a class="top__logo" href="#hero" aria-label="Bona Construction, home"><img src="assets/logo-compact.svg" width="848" height="396" alt="Bona Construction"></a>
+  <a class="top__logo" href="#hero" aria-label="Bona Construction, home"><img src="assets/logo.svg" width="848" height="396" alt="Bona Construction Corp"></a>
   <nav class="top__nav" aria-label="Main">
     <a href="#projects">Projects</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#vinyl">Vinyl flooring</a><a href="#family">About</a><a href="#area">Service area</a>
   </nav>
@@ -48,21 +48,11 @@
 
   <form class="slab" id="estimate" data-cs-form="quote-hero" data-cs-mode="steps" novalidate aria-label="Get your free estimate">
     <div class="slab__bar" aria-hidden="true"><i data-bar></i></div>
-    <div class="slab__head"><p class="slab__t">Get your free estimate</p><p class="slab__n" data-cs-live aria-live="polite">Step 1 of 3</p></div>
+    <div class="slab__head"><p class="slab__t">Get your free estimate</p><p class="slab__n" data-cs-live aria-live="polite">Step 1 of 2</p></div>
 
-    <div class="step step--1" data-cs-step="1">
-      <div class="step__q"><label for="f-zip"><b>Where’s your project located?</b></label><p id="zip-help">Serving Peabody, Greater Boston and surrounding communities.</p></div>
-      <div class="step__a">
-        <div class="zip"><span class="zip__l" aria-hidden="true">ZIP code</span><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 01960" aria-label="ZIP code" aria-describedby="zip-help zip-town"><output id="zip-town" class="zip__town" for="f-zip"></output></div>
-        <button class="btn btn--black" type="button" data-cs-next>Continue</button>
-      </div>
-      <p class="err" data-cs-error-for="zip" hidden>Please enter a 5-digit ZIP code.</p>
-      <p class="note" data-cs-out-of-area hidden>That ZIP is a little outside the towns we usually work in. Continue, and we’ll let you know if we can take it on.</p>
-      <p class="step__tel">Prefer to talk? Call or text <a href="tel:+17817716898">(781) 771-6898</a></p>
-    </div>
-
-    <fieldset class="step step--2" data-cs-step="2" hidden>
-      <legend tabindex="-1"><b>What would you like to remodel?</b></legend>
+    <fieldset class="step step--1" data-cs-step="1">
+      <legend class="vh">What would you like to remodel?</legend>
+      <div class="step__q"><b aria-hidden="true">What would you like to remodel?</b><p class="step__tel">Prefer to talk? <span>Call or text</span> <a href="tel:+17817716898">(781) 771-6898</a></p></div>
       <div class="tiles">
         <label class="tile"><input id="i-service-kitchen-remodel" type="radio" name="service" value="kitchen-remodel"><img src="assets/img/p-kitchen-700.webp" alt="" loading="lazy"><span>Kitchen</span></label>
         <label class="tile"><input id="i-service-bathroom-remodel" type="radio" name="service" value="bathroom-remodel"><img src="assets/img/p-bath-700.webp" alt="" loading="lazy"><span>Bathroom</span></label>
@@ -72,24 +62,22 @@
         <label class="tile"><input id="i-service-other" type="radio" name="service" value="other"><img src="assets/img/p-weston-900.webp" alt="" loading="lazy"><span>Other – not sure</span></label>
       </div>
       <p class="err" data-cs-error-for="service" hidden>Please pick the project closest to yours.</p>
-      <button class="lnk" type="button" data-cs-back>Back</button>
+      <button class="btn btn--black tiles__go" type="button" data-cs-next>Continue</button>
     </fieldset>
 
-    <div class="step step--3" data-cs-step="3" hidden>
+    <div class="step step--2" data-cs-step="2" hidden>
       <div class="step__q"><b>How can we reach you?</b><p>We’ll call to schedule your free in-home estimate.</p></div>
       <div class="flds">
         <p class="fld"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name"><span class="err" data-cs-error-for="name" hidden>Please enter your full name.</span></p>
         <p class="fld"><label for="f-phone">Mobile phone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"><span class="err" data-cs-error-for="phone" hidden>Please enter a 10-digit phone number so we can reach you.</span></p>
+        <p class="fld fld--zip"><label for="f-zip">ZIP code <output id="zip-town" for="f-zip"></output></label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 01960"><span class="err" data-cs-error-for="zip" hidden>Please enter a 5-digit ZIP code.</span></p>
         <p class="fld"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"><span class="err" data-cs-error-for="email" hidden>Please check your email address, or leave it blank.</span></p>
       </div>
-      <fieldset class="sms"><legend>Text messages (optional)</legend>
-        <label><input id="i-sms_consent-yes" type="radio" name="sms_consent" value="yes"><span>Yes. I agree to receive text messages from Bona Construction, Corp. at (781) 771-6898 about my estimate and project, including scheduling and project updates. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span></label>
-        <label><input id="i-sms_consent-no" type="radio" name="sms_consent" value="no"><span>No, I don’t want text messages.</span></label>
-        <p>See our <a href="#legal">Privacy Policy</a> and <a href="#legal">SMS Terms</a>.</p>
-      </fieldset>
+      <p class="note" data-cs-out-of-area hidden>That ZIP is a little outside the towns we usually work in. Send it anyway, and we’ll let you know if we can take it on.</p>
+      <label class="sms"><input id="i-sms_consent" type="checkbox" name="sms_consent" value="yes"><span><b>Text me about my estimate</b> (optional)<small>By checking this box, you agree to texts from Bona Construction, Corp. at (781) 771-6898 about your estimate and project. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="#legal">SMS Terms</a></small></span></label>
       <input id="i-company_website" class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="step__go"><button class="lnk" type="button" data-cs-back>Back</button><button class="btn btn--black" type="submit" data-cs-loading-label="Sending…">Get my free estimate</button>
-      <p class="fine">By submitting, you agree to our <a href="#legal">Terms</a> and <a href="#legal">Privacy Policy</a>. We only use your information to contact you about your project.</p></div>
+      <p class="fine">By submitting, you agree to our <a href="#legal">Terms</a> and <a href="#legal">Privacy Policy</a>.</p></div>
     </div>
 
     <div class="step step--done" data-cs-step="done" tabindex="-1" hidden>
@@ -150,17 +138,21 @@
 <section class="see marble" id="see">
   <div class="wrap">
     <header class="sh sh--2"><div><p class="lab">A basement in Peabody</p><h2 data-split>See it before we start.</h2></div><p class="lead">Before this basement got its new floor, the homeowner saw her own rooms in both of our vinyl colors.</p></header>
-    <div class="see__stage" id="seeStage"><img loading="lazy" src="assets/img/pv-golden-1140.webp" width="1140" height="495" alt="Preview of the Peabody basement with a Golden Bona vinyl floor"><p class="tag" data-see-tag>Illustrative preview</p></div>
-    <div class="see__pick" role="radiogroup" aria-label="Try the floor">
-      <label><input id="i-see-before" type="radio" name="see" value="before"><i style="background:#7d8794"></i><span><b>Before.</b> Carpet over an old glued-down floor.</span></label>
-      <label><input id="i-see-golden" type="radio" name="see" value="golden" checked><i style="background-image:url(assets/img/sw-golden-160.webp)"></i><span><b>Golden Bona</b> Warm and natural</span></label>
-      <label><input id="i-see-grey" type="radio" name="see" value="grey"><i style="background-image:url(assets/img/sw-grey-160.webp)"></i><span><b>Grey Bona</b> Cool and contemporary</span></label>
+    <div class="see__box">
+      <div class="see__stage" id="seeStage"><img loading="lazy" src="assets/img/pv-golden-1140.webp" width="1140" height="495" alt="Preview of the Peabody basement with a Golden Bona vinyl floor"><p class="tag" data-see-tag>Illustrative preview</p>
+        <button class="hot" type="button" data-see-next><i aria-hidden="true"></i><span>Change the floor</span></button></div>
+      <fieldset class="lay"><legend>Pick a floor. Watch the room change.</legend>
+        <div class="lay__g">
+          <label class="plank plank--b"><input id="i-see-before" type="radio" name="see" value="before"><i></i><span class="plank__t"><b>Before</b><small>Carpet over an old glued-down floor</small></span><span class="plank__s" aria-hidden="true"></span></label>
+          <label class="plank"><input id="i-see-golden" type="radio" name="see" value="golden" checked><i style="background-image:url(assets/img/tx-golden-1000.webp)"></i><span class="plank__t"><b>Golden Bona</b><small>Warm and natural</small></span><span class="plank__s" aria-hidden="true"></span></label>
+          <label class="plank"><input id="i-see-grey" type="radio" name="see" value="grey"><i style="background-image:url(assets/img/tx-grey-1000.webp)"></i><span class="plank__t"><b>Grey Bona</b><small>Cool and contemporary</small></span><span class="plank__s" aria-hidden="true"></span></label>
+        </div>
+      </fieldset>
+      <div class="see__cta"><p>Then you confirm the color with a physical sample.</p><a class="btn btn--black" href="#estimate" data-service="flooring">Get my free estimate</a></div>
     </div>
     <div class="see__after">
       <figure><img loading="lazy" src="assets/img/p-basement-1200.webp" width="1200" height="1232" alt="The finished Peabody basement with its Golden Bona floor"><figcaption>Real photo</figcaption></figure>
-      <div><p class="see__txt"><b>After.</b> Golden Bona, installed by our crew. The whole job, bathroom included, took about three days.</p><p>Then you confirm the color with a physical sample.</p>
-        <figure class="see__q"><blockquote>They responded in a timely manner, send rendering images for us before coming, and it looks incredible!!!</blockquote><figcaption><b>Tiffany S.</b> Bathroom flooring project · Google review</figcaption></figure>
-        <a class="btn btn--black" href="#estimate">Get my free estimate</a></div>
+      <div><p class="see__txt"><b>After.</b> Golden Bona, installed by our crew. The whole job, bathroom included, took about three days.</p><figure class="see__q"><blockquote>They responded in a timely manner, send rendering images for us before coming, and it looks incredible!!!</blockquote><figcaption><b>Tiffany S.</b> Bathroom flooring project · Google review</figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -192,10 +184,10 @@
   </div>
   <figure class="crew"><img loading="lazy" src="assets/img/p-crew-1600.webp" width="1600" height="900" alt="The Bona crew seen from above, between the company trucks" data-par></figure>
   <ul class="wrap why">
-    <li><h3>Our own crews.</h3><p>Over the years, Diego built and trained his own crews. For plumbing, electrical and HVAC, we bring in trade partners we work with.</p></li>
-    <li><h3>We keep the hours we set.</h3><p>We agree on a schedule with you and show up when we said we would.</p></li>
-    <li><h3>Your home, cleaned up.</h3><p>Our own team does the final cleanup before we hand the room back.</p></li>
-    <li><h3>One year on our labor.</h3><p>Materials keep the warranty of the manufacturer or supplier.</p></li>
+    <li><video class="clip" muted loop playsinline preload="none" width="600" height="750" poster="assets/video/crew.webp" data-src="assets/video/crew.mp4" aria-label="A Bona crew member installing crown molding"></video><h3>Our own crews.</h3><p>Over the years, Diego built and trained his own crews. For plumbing, electrical and HVAC, we bring in trade partners we work with.</p></li>
+    <li><video class="clip" muted loop playsinline preload="none" width="600" height="750" poster="assets/video/truck.webp" data-src="assets/video/truck.mp4" aria-label="A Bona truck outside the shop in Peabody"></video><h3>We keep the hours we set.</h3><p>We agree on a schedule with you and show up when we said we would.</p></li>
+    <li><video class="clip" muted loop playsinline preload="none" width="600" height="750" poster="assets/video/clean.webp" data-src="assets/video/clean.mp4" aria-label="The finished kitchen in Boxford, clean and ready to use"></video><h3>Your home, cleaned up.</h3><p>Our own team does the final cleanup before we hand the room back.</p></li>
+    <li><video class="clip" muted loop playsinline preload="none" width="600" height="750" poster="assets/video/sand.webp" data-src="assets/video/sand.mp4" aria-label="A crew member sanding a wall under a work light"></video><h3>One year on our labor.</h3><p>Materials keep the warranty of the manufacturer or supplier.</p></li>
   </ul>
 </section>
 
@@ -217,7 +209,8 @@
 <section class="vin marble" id="vinyl">
   <div class="wrap vin__t"><div><p class="lab">Our own brand</p><h2 data-split>Meet the BONA Luxury Vinyl collection.</h2></div>
     <div><p>BONA Luxury Vinyl Flooring is our own brand of waterproof click vinyl plank, with an attached cushion. Golden Bona is warm and natural; Grey Bona is cool and contemporary. Our team installs it, and you can confirm your color with a physical sample. Prefer a different floor? We also install what you choose at Floor &amp; Decor, Home Depot or Lowe’s.</p>
-    <p class="vin__a"><a class="btn btn--black" href="#see" data-try>Try both colors</a><a class="btn btn--line" href="#estimate" data-service="flooring">Get my free estimate</a></p><p class="vin__c"><a href="#estimate" data-service="flooring">Are you a contractor? Contractor pricing →</a></p></div></div>
+    <p class="vin__a"><a class="btn btn--black" href="#see" data-try>Try both colors</a><a class="btn btn--line" href="#estimate" data-service="flooring">Get my free estimate</a></p><p class="vin__c"><a href="#estimate" data-service="flooring">Are you a contractor? Contractor pricing →</a></p></div>
+    <figure class="vin__v"><video class="clip" muted loop playsinline preload="none" width="600" height="750" poster="assets/video/vinyl.webp" data-src="assets/video/vinyl.mp4" aria-label="Our crew laying a vinyl plank floor across a room, sped up"></video><figcaption>Our crew laying a vinyl floor, sped up</figcaption></figure></div>
   <div class="floor" aria-hidden="true"><div class="floor__p" data-floor></div><p class="floor__n floor__n--g">Golden Bona</p><p class="floor__n floor__n--y">Grey Bona</p></div>
 </section>
 
@@ -265,9 +258,7 @@
         <p class="fld"><label for="i-s_service">What would you like to remodel?</label><select id="i-s_service" name="s_service"><option value="">Choose one</option><option value="kitchen-remodel">Kitchen</option><option value="bathroom-remodel">Bathroom</option><option value="deck">Deck or porch</option><option value="basement-remodeling">Basement</option><option value="flooring">Flooring</option><option value="other">Other – not sure</option></select></p>
         <p class="fld"><label for="i-s_zip">ZIP code</label><input id="i-s_zip" name="s_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 01960"></p>
       </div>
-      <fieldset class="sms"><legend>Text messages (optional)</legend>
-        <label><input id="i-s_sms-yes" type="radio" name="s_sms" value="yes"><span>Yes. I agree to receive text messages from Bona Construction, Corp. at (781) 771-6898 about my estimate and project, including scheduling and project updates. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</span></label>
-        <label><input id="i-s_sms-no" type="radio" name="s_sms" value="no"><span>No, I don’t want text messages.</span></label></fieldset>
+      <label class="sms"><input id="i-s_sms" type="checkbox" name="s_sms" value="yes"><span><b>Text me about my estimate</b> (optional)<small>By checking this box, you agree to texts from Bona Construction, Corp. at (781) 771-6898 about your estimate and project. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href="#legal">SMS Terms</a></small></span></label>
       <p class="err" data-say-err role="alert" hidden></p>
       <button class="btn btn--black" type="submit">Get my free estimate</button>
       <p class="done" data-say-ok tabindex="-1" hidden>Thank you! We’ll call you to schedule your free in-home estimate. <small>Preview: nothing was sent.</small></p>
