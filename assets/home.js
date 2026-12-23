@@ -158,6 +158,30 @@
   if (!RM && w.IntersectionObserver) { var vo = new IntersectionObserver(function (r) { r.forEach(function (x) { var v = x.target; if (x.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p) p.catch(function () { }); } else if (v.src) v.pause(); }); }, { threshold: .15 }); $$('.job__v video,.clip').forEach(function (v) { vo.observe(v); }); }
   if (FINE && !RM) $$('.card').forEach(function (k) { var v = $('video', k), m = $('.card__m', k); if (!v) return; k.addEventListener('pointerenter', function () { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p) p.then(function () { m.classList.add('is-play'); }).catch(function () { }); }); k.addEventListener('pointerleave', function () { m.classList.remove('is-play'); v.pause(); }); });
 
+  /* phones and tablets: one canvas draws the same floor (48 tilted layers flickered on real phones) */
+  var FQ = [[0,2,-16,28,113,28,-183,766,-411,766],[0,3,109,38,239,38,40,783,-190,783],[1,3,-190,783,40,783,-1455,6374,-2433,6374],[0,4,236,48,368,48,268,801,35,801],[1,4,35,801,268,801,-484,6421,-1468,6421],[0,5,367,59,500,59,500,819,265,819],[1,5,265,819,500,819,500,6468,-490,6468],[0,6,500,17,628,17,725,748,500,748],[1,6,500,748,725,748,1465,6279,500,6279],[0,7,629,27,758,27,955,764,727,764],[1,7,727,764,955,764,2441,6323,1471,6323],[0,8,760,37,891,37,1189,782,960,782],[1,8,960,782,1189,782,3431,6370,2454,6370],[0,9,895,47,1026,47,1428,799,1196,799]];
+  var fcv = d.createElement('canvas'), fcx = fcv.getContext('2d'), fim = null, fs = { t: 1 }, fEnd = 0;
+  FQ.forEach(function (k) { k.at = k[0] * 1.5 + (k[1] < 6 ? k[1] - 2 : 9 - k[1]) * .4; fEnd = Math.max(fEnd, k.at + 1);
+    if (k[1] === (k[0] ? 3 : 2)) k[2] = k[8] = -4000; if (k[1] === (k[0] ? 8 : 9)) k[4] = k[6] = 5000; }); /* outer planks also cover the corners */
+  fl.parentNode.insertBefore(fcv, fl);
+  function drawFloor() {
+    if (DESK.matches || !fim) return;
+    var W = fcv.clientWidth, H = fcv.clientHeight, r = Math.min(w.devicePixelRatio || 1, 2), pw = Math.round(W * r), ph = Math.round(H * r);
+    if (fcv.width !== pw || fcv.height !== ph) { fcv.width = pw; fcv.height = ph; }
+    var z = Math.max(pw / fim.width, ph / fim.height), iw = fim.width * z, ih = fim.height * z, ox = (pw - iw) / 2, t = fs.t * (fEnd + .8);
+    fcx.setTransform(1, 0, 0, 1, 0, 0); fcx.globalAlpha = 1; fcx.clearRect(0, 0, pw, ph);
+    if (fs.t >= 1) { fcx.drawImage(fim, ox, 0, iw, ih); return; }
+    FQ.forEach(function (k) {
+      var p = Math.max(0, Math.min(1, t - k.at)); if (!p) return; p = 1 - (1 - p) * (1 - p);
+      fcx.save(); fcx.globalAlpha = p; fcx.translate(ox, (1 - p) * ph * .7); fcx.beginPath();
+      for (var i = 2; i < 10; i += 2) fcx[i > 2 ? 'lineTo' : 'moveTo'](k[i] / 1000 * iw, k[i + 1] / 1000 * ih);
+      fcx.closePath(); fcx.clip(); fcx.drawImage(fim, 0, 0, iw, ih); fcx.restore();
+    });
+    if (t > fEnd) { fcx.globalAlpha = Math.min(1, (t - fEnd) / .8); fcx.drawImage(fim, ox, 0, iw, ih); }
+  }
+  function loadFloor() { if (DESK.matches || loadFloor.on) return; loadFloor.on = 1; var i = new Image(); i.onload = function () { fim = i; drawFloor(); }; i.src = 'assets/img/floor-m.webp'; }
+  when(fcv.parentNode, loadFloor, '1200px 0px'); w.addEventListener('resize', function () { if (fcv.clientWidth) { loadFloor(); drawFloor(); } });
+
   /* ---------- area ---------- */
   $('[data-azip]').addEventListener('submit', function (e) { e.preventDefault(); var i = $('#a-zip'), v = i.value.replace(/\D/g, ''), o = $('[data-azip-r]'); $$('.map__on').forEach(function (p) { p.classList.remove('is-hit'); }); if (v.length !== 5) { o.textContent = 'Please enter a 5-digit ZIP code.'; i.focus(); return; } var t = town(v); if (t) { var h = $('.map__on[data-town="' + t + '"]'); if (h) h.classList.add('is-hit'); } o.textContent = t ? 'Yes, we work in ' + t + '.' : near(v) ? 'That’s close to the towns we work in.' : 'That ZIP is a little outside the towns we usually work in.'; var a = d.createElement('a'); a.href = '#estimate'; a.textContent = ' Continue with this ZIP'; o.appendChild(a); zip.value = v; zip.dispatchEvent(new Event('input')); });
 
@@ -186,12 +210,18 @@
     var vin = $('.vin'), run = document.createElement('div'); vin.parentNode.insertBefore(run, vin); run.appendChild(vin);
     var hold = function () { var on = DESK.matches, h = vin.offsetHeight; run.style.height = on ? h + w.innerHeight * 1.3 + 'px' : ''; vin.style.position = on ? 'sticky' : ''; vin.style.top = on ? Math.min(0, w.innerHeight - h) + 'px' : ''; };
     hold(); ST.addEventListener('refreshInit', hold);
-    var laid = function (pin) {
-      var tl = G.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: pin ? { trigger: run, start: function () { return 'top top-=' + Math.max(0, vin.offsetHeight - w.innerHeight); }, end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true } : { trigger: '.floor', start: 'top 88%', end: 'top 18%', scrub: .4 } });
+    var laidM = function () {
+      fs.t = 0; drawFloor();
+      var tl = G.timeline({ scrollTrigger: { trigger: '.floor', start: 'top 88%', end: 'top 18%', scrub: .4 } });
+      tl.to(fs, { t: 1, duration: 1, ease: 'none', onUpdate: drawFloor }).fromTo('.floor__n', { opacity: 0 }, { opacity: 1, duration: .15 }, .85).to({}, { duration: .12 });
+      return function () { fs.t = 1; };
+    };
+    var laid = function () {
+      var tl = G.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: { trigger: run, start: function () { return 'top top-=' + Math.max(0, vin.offsetHeight - w.innerHeight); }, end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true } });
       all.forEach(function (a) { var at = a[1] * 1.15 + (a[2] < 6 ? a[2] : 11 - a[2]) * .3; tl.fromTo(a[0], { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: .9 }, at); });
       tl.fromTo('.floor__n', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8 }, '>-.4'); tl.to({}, { duration: .7 });
     };
-    mm.add('(min-width: 1000px)', function () { laid(true); }); mm.add('(max-width: 999px)', function () { laid(false); });
+    mm.add('(min-width: 1000px)', laid); mm.add('(max-width: 999px)', laidM);
     G.from('.map__ray', { opacity: 0, stagger: .07, duration: .5, scrollTrigger: { trigger: '.map', start: 'top 60%' } }); G.from('.map__pt', { opacity: 0, scale: .4, transformOrigin: '50% 50%', stagger: .07, duration: .6, ease: 'back.out(2)', scrollTrigger: { trigger: '.map', start: 'top 62%' } });
     $$('.serv__more li,.why li,.faq details').forEach(function (e) { G.from(e, { y: 28, opacity: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 94%' } }); });
     w.addEventListener('load', function () { ST.refresh(); });
